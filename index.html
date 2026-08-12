@@ -2,18 +2,11 @@
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>دفتر المبيعات — الأرباح والخسائر</title>
-<meta name="description" content="جرد المبيعات اليومي مع حساب الأرباح والخسائر — يعمل بدون إنترنت">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0a544c">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="دفتر المبيعات">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ================================================================
    0) نظام التصميم — الألوان والمقاسات
@@ -32,17 +25,6 @@
   --r:14px; --r-sm:10px; --r-xs:7px;
   --shadow:0 1px 2px rgba(15,27,42,.04), 0 6px 20px rgba(15,27,42,.05);
   --sidebar-w:238px;
-
-  /* حواف آمنة تتكيّف مع أي جهاز: نوتش آيفون، ثقب كاميرا أندرويد، أو شاشة عادية بلا نتوءات.
-     env() تُرجع 0 تلقائيًا إن لم يكن للجهاز حافة خاصة، فتبقى القيمة الأساسية فقط. */
-  --safe-t: env(safe-area-inset-top, 0px);
-  --safe-b: env(safe-area-inset-bottom, 0px);
-  --safe-l: env(safe-area-inset-left, 0px);
-  --safe-r: env(safe-area-inset-right, 0px);
-
-  --topbar-py: 12px;   /* حشوة الشريط العلوي الرأسية الأساسية، قبل إضافة حافة الجهاز */
-  --topbar-px: 22px;
-  --main-px: 20px;
 }
 [data-theme="dark"]{
   --brand:#2aa295;   --brand-600:#1f8479;  --brand-50:#10312e;
@@ -59,7 +41,7 @@
 *{ box-sizing:border-box; }
 html,body{ margin:0; padding:0; }
 body{
-  font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic","Noto Kufi Arabic",Tahoma,Arial,sans-serif;
+  font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;
   background:var(--canvas); color:var(--ink);
   font-variant-numeric:tabular-nums;
   -webkit-tap-highlight-color:transparent;
@@ -79,9 +61,7 @@ button,input,select,textarea{ font-family:inherit; }
   width:var(--sidebar-w); flex-shrink:0;
   background:linear-gradient(170deg,var(--brand-600),#08403a 90%);
   color:#fff; position:fixed; inset-inline-start:0; top:0; bottom:0;
-  overflow-y:auto; z-index:40;
-  padding-block:calc(20px + var(--safe-t)) calc(14px + var(--safe-b));
-  padding-inline-start:var(--safe-l);
+  overflow-y:auto; z-index:40; padding:20px 0 14px;
   transition:transform .25s ease;
 }
 .brand{ padding:0 20px 18px; border-bottom:1px solid rgba(255,255,255,.14); margin-bottom:10px; }
@@ -106,18 +86,11 @@ button,input,select,textarea{ font-family:inherit; }
 .main{ flex:1; margin-inline-start:var(--sidebar-w); min-width:0; }
 .topbar{
   background:var(--surface); border-bottom:1px solid var(--line);
-  padding-block:calc(var(--topbar-py) + var(--safe-t)) var(--topbar-py);
-  padding-inline:calc(var(--topbar-px) + var(--safe-l)) calc(var(--topbar-px) + var(--safe-r));
-  display:flex; align-items:center; justify-content:space-between;
-  gap:12px; position:sticky; top:0; z-index:20; min-height:44px;
+  padding:12px 22px; display:flex; align-items:center; justify-content:space-between;
+  gap:12px; position:sticky; top:0; z-index:20;
 }
-.topbar h2{ font-size:17px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:46vw; }
-.topbar .sub{ font-size:12px; color:var(--muted); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:46vw; }
-.topbar #todayChip{ white-space:nowrap; }
-@media (max-width:460px){
-  .topbar #todayChip{ display:none; }             /* التاريخ نفسه ظاهر أعلى صفحة الرئيسية */
-  .topbar h2, .topbar .sub{ max-width:52vw; }
-}
+.topbar h2{ font-size:17px; }
+.topbar .sub{ font-size:12px; color:var(--muted); margin-top:2px; }
 .icon-square{
   background:var(--raise); border:1px solid var(--line); color:var(--ink);
   width:37px; height:37px; border-radius:var(--r-sm); cursor:pointer;
@@ -125,11 +98,7 @@ button,input,select,textarea{ font-family:inherit; }
 }
 .icon-square:hover{ background:var(--brand-50); }
 .menu-btn{ display:none; }
-main{
-  padding-block:var(--main-px);
-  padding-inline:calc(var(--main-px) + var(--safe-l)) calc(var(--main-px) + var(--safe-r));
-  max-width:1200px; margin:0 auto;
-}
+main{ padding:20px; max-width:1200px; margin:0 auto; }
 .page{ display:none; }
 .page.active{ display:block; animation:rise .22s ease; }
 @keyframes rise{ from{opacity:0; transform:translateY(7px);} to{opacity:1; transform:none;} }
@@ -231,9 +200,9 @@ tfoot td{ padding:11px; font-weight:700; background:var(--raise); border-top:2px
 .seg{ padding:7px 15px; border-radius:999px; font-size:13px; font-weight:600; color:var(--muted); cursor:pointer; user-select:none; }
 .seg.active{ background:var(--surface); color:var(--brand); box-shadow:var(--shadow); }
 
-.switch{ display:flex; align-items:center; gap:10px; cursor:pointer; user-select:none; }
+.switch{ display:flex; align-items:center; gap:10px; cursor:pointer; user-select:none; position:relative; }
 .switch input{ position:absolute; opacity:0; width:0; height:0; }
-.track{ width:42px; height:24px; border-radius:999px; background:var(--line); position:relative; transition:background .18s ease; flex-shrink:0; }
+.track{ display:inline-block; width:42px; height:24px; border-radius:999px; background:var(--line); position:relative; transition:background .18s ease; flex-shrink:0; }
 .track::after{ content:""; position:absolute; top:3px; inset-inline-start:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:transform .18s ease; box-shadow:0 1px 3px rgba(0,0,0,.25); }
 .switch input:checked + .track{ background:var(--brand); }
 .switch input:checked + .track::after{ transform:translateX(-18px); }
@@ -344,32 +313,9 @@ tfoot td{ padding:11px; font-weight:700; background:var(--raise); border-top:2px
   .vs-grid{ grid-template-columns:1fr; }
   .vs-mid{ text-align:center; }
 }
-/* ===== وضع التطبيق على الهاتف ===== */
-.bottom-nav{ display:none; }
-.offline-flag{ display:none; }
-body.is-offline .offline-flag{ display:inline-flex; }
-@media (max-width:700px){
-  .bottom-nav{
-    display:grid; grid-template-columns:repeat(5,1fr); position:fixed; inset-inline:0; bottom:0; z-index:35;
-    background:var(--surface); border-top:1px solid var(--line);
-    padding-block-end:var(--safe-b);
-    padding-inline:var(--safe-l) var(--safe-r);
-    box-shadow:0 -2px 14px rgba(15,27,42,.06);
-  }
-  .bn{ display:flex; flex-direction:column; align-items:center; gap:3px; padding:9px 2px 8px;
-       font-size:10.5px; color:var(--muted); cursor:pointer; user-select:none; }
-  .bn .ic{ font-size:16px; line-height:1; }
-  .bn.active{ color:var(--brand); font-weight:700; }
-  main{ padding-bottom:82px; }
-  #toast{ bottom:calc(76px + env(safe-area-inset-bottom)); }
-  input,select,textarea{ font-size:16px; }   /* يمنع تكبير الشاشة تلقائيًا في iOS */
-  .inline-input{ font-size:15px; }
-}
-@media print{ .bottom-nav{ display:none !important; } }
-
 @media (max-width:560px){
-  main{ padding-block:13px; padding-inline:calc(13px + var(--safe-l)) calc(13px + var(--safe-r)); }
-  .topbar{ --topbar-py:11px; --topbar-px:13px; }
+  main{ padding:13px; }
+  .topbar{ padding:11px 13px; }
   .kpis{ grid-template-columns:1fr 1fr; gap:9px; }
   .kpi .val{ font-size:18px; }
   .kpi.pl .val{ font-size:22px; }
@@ -416,7 +362,6 @@ body.is-offline .offline-flag{ display:inline-flex; }
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:9px;">
-        <span class="chip warn offline-flag">بدون إنترنت · يعمل عادي</span>
         <span class="chip" id="todayChip"></span>
         <button class="icon-square" id="themeBtn" title="تبديل المظهر">◐</button>
       </div>
@@ -638,14 +583,6 @@ body.is-offline .offline-flag{ display:inline-flex; }
       <!-- ==================== الإعدادات ==================== -->
       <section class="page" id="page-settings">
         <div class="card">
-          <div class="card-head">
-            <div class="card-title">التطبيق</div>
-            <span class="chip" id="verChip"></span>
-          </div>
-          <div id="installBox"></div>
-        </div>
-
-        <div class="card">
           <div class="card-title" style="margin-bottom:14px;">إعدادات عامة</div>
           <div class="form-grid">
             <div class="field">
@@ -706,14 +643,6 @@ body.is-offline .offline-flag{ display:inline-flex; }
 
     </main>
   </div>
-
-  <nav class="bottom-nav" id="bottomNav">
-    <div class="bn active" data-page="home" tabindex="0"><span class="ic">◧</span>الرئيسية</div>
-    <div class="bn" data-page="add" tabindex="0"><span class="ic">＋</span>إدخال</div>
-    <div class="bn" data-page="records" tabindex="0"><span class="ic">☰</span>السجلات</div>
-    <div class="bn" data-page="month" tabindex="0"><span class="ic">▦</span>الشهر</div>
-    <div class="bn" data-page="compare" tabindex="0"><span class="ic">⇄</span>المقارنة</div>
-  </nav>
 </div>
 
 <div class="modal-bg" id="modalBg">
@@ -764,33 +693,16 @@ function loadAll(){
   records = records.map(normalize);
 }
 function normalize(r){
-  const cash = round2(r.cash), card = round2(r.card), discounts = round2(r.discounts);
-  const cogs = round2(r.cogs), expenses = round2(r.expenses);
-  const total = round2(cash + card), net = round2(total - discounts);
-  const gross = round2(net - cogs);
-  return { ...r, cash, card, discounts, cogs, expenses, total, net, gross,
-           profit: round2(gross - expenses) };
+  const cash = num(r.cash), card = num(r.card), discounts = num(r.discounts);
+  const cogs = num(r.cogs), expenses = num(r.expenses);
+  const total = cash + card, net = total - discounts;
+  return { ...r, cash, card, discounts, cogs, expenses, total, net,
+           gross: net - cogs, profit: net - cogs - expenses };
 }
-function persist(key, value){
-  try{ localStorage.setItem(key, JSON.stringify(value)); return true; }
-  catch(e){
-    toast("تعذّر الحفظ — ذاكرة المتصفح ممتلئة. صدّر نسخة احتياطية ثم احذف سجلات قديمة.", "err");
-    return false;
-  }
-}
-function saveRecords(){ return persist(REC_KEY, records); }
-function saveSettingsToDisk(){ return persist(SET_KEY, settings); }
+function saveRecords(){ localStorage.setItem(REC_KEY, JSON.stringify(records)); }
+function saveSettingsToDisk(){ localStorage.setItem(SET_KEY, JSON.stringify(settings)); }
 function uid(){ return "r" + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
-function num(v){
-  if(typeof v === "string"){
-    v = v.replace(/[\u0660-\u0669]/g, c => c.charCodeAt(0) - 0x0660)   // أرقام عربية
-         .replace(/[\u06F0-\u06F9]/g, c => c.charCodeAt(0) - 0x06F0)   // أرقام فارسية
-         .replace(/[\u066B\u066C،,\s]/g, m => m === "\u066B" ? "." : "");
-  }
-  const n = parseFloat(v); return isFinite(n) ? n : 0;
-}
-/* تقريب نقدي إلى خانتين لمنع أخطاء الفاصلة العائمة عند الجمع */
-function round2(v){ return Math.round((num(v) + Number.EPSILON) * 100) / 100; }
+function num(v){ const n = parseFloat(v); return isFinite(n) ? n : 0; }
 
 /* ---------------- 2) التاريخ والأرقام ---------------- */
 const WEEKDAYS = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
@@ -815,8 +727,8 @@ function weekRange(s, startDay){
   const en = new Date(st); en.setDate(st.getDate() + 6);
   return { start: toStr(st), end: toStr(en) };
 }
-function fmt(n){ n = round2(n); const a = Math.abs(n);
-  return (n<0 ? "−" : "") + a.toLocaleString("en-US",{ maximumFractionDigits:2 }); }
+function fmt(n){ n = num(n); const a = Math.abs(n);
+  return (n<0 ? "−" : "") + a.toLocaleString("en-US",{ maximumFractionDigits: a < 100 ? 2 : 0 }); }
 function money(n){ return fmt(n) + " " + settings.currency; }
 function pct(n){ return (n>0?"+":"") + n.toFixed(1) + "%"; }
 function escapeHTML(s){ const d = document.createElement("div"); d.textContent = s == null ? "" : s; return d.innerHTML; }
@@ -833,18 +745,9 @@ function agg(list){
     a.cogs += r.cogs; a.expenses += r.expenses; a.net += r.net; a.gross += r.gross;
     a.profit += r.profit; a.count++; days.add(r.date);
   });
-  ["total","cash","card","discounts","cogs","expenses","net","gross","profit"].forEach(k => a[k] = round2(a[k]));
   a.days = days.size;
-  // الهامش بلا معنى إذا لم تكن هناك مبيعات صافية موجبة
-  a.margin = a.net > 0 ? (a.profit / a.net) * 100 : null;
+  a.margin = a.net ? (a.profit / a.net) * 100 : 0;
   return a;
-}
-function marginTxt(a){ return a.margin === null ? "—" : a.margin.toFixed(1) + "%"; }
-function marginOf(net, profit){ return net > 0 ? (profit / net) * 100 : null; }
-function marginCell(net, profit){
-  const m = marginOf(net, profit);
-  if(m === null) return '<td class="t-mute">—</td>';
-  return '<td class="' + (m < 0 ? "t-down" : "t-mute") + '">' + m.toFixed(1) + '%</td>';
 }
 function dayTotals(start, end, key){
   const out = [];
@@ -869,7 +772,6 @@ function go(page){
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
   document.getElementById("page-" + page).classList.add("active");
   document.querySelectorAll(".nav-link").forEach(n => n.classList.toggle("active", n.dataset.page === page));
-  document.querySelectorAll(".bn").forEach(n => n.classList.toggle("active", n.dataset.page === page));
   document.getElementById("pageTitle").textContent = TITLES[page][0];
   document.getElementById("pageSub").textContent = TITLES[page][1];
   closeMenu(); window.scrollTo({ top:0, behavior:"smooth" });
@@ -883,15 +785,6 @@ function go(page){
 }
 document.getElementById("nav").addEventListener("click", e => {
   const l = e.target.closest(".nav-link"); if(l) go(l.dataset.page);
-});
-document.getElementById("bottomNav").addEventListener("click", e => {
-  const b = e.target.closest(".bn"); if(b) go(b.dataset.page);
-});
-/* تشغيل العناصر القابلة للنقر بلوحة المفاتيح أيضًا */
-document.addEventListener("keydown", e => {
-  if(e.key !== "Enter" && e.key !== " ") return;
-  const el = e.target.closest(".seg, .nav-link, .bn");
-  if(el){ e.preventDefault(); el.click(); }
 });
 function openMenu(){ document.getElementById("sidebar").classList.add("open"); document.getElementById("overlay").classList.add("show"); }
 function closeMenu(){ document.getElementById("sidebar").classList.remove("open"); document.getElementById("overlay").classList.remove("show"); }
@@ -942,19 +835,13 @@ function plKpi(label, profit, footHtml){
     '</div><div class="val">' + fmt(profit) + '<span class="cur">' + settings.currency + '</span></div>' +
     (footHtml ? '<div class="foot">' + footHtml + '</div>' : "") + '</div>';
 }
-/* invert = بند تكلفة: ارتفاعه ليس خبرًا جيدًا */
-function chip(cur, prev, label, invert){
-  label = label || "";
-  if(prev === 0 && cur === 0) return '<span class="chip">لا تغيير ' + label + '</span>';
-  if(prev === 0) return '<span class="chip info">بلا أساس للمقارنة ' + label + '</span>';
-  if(prev < 0 && cur >= 0) return '<span class="chip up">من خسارة إلى ربح ' + label + '</span>';
-  if(prev > 0 && cur < 0) return '<span class="chip down">من ربح إلى خسارة ' + label + '</span>';
+function chip(cur, prev, label){
+  if(prev === 0 && cur === 0) return '<span class="chip">لا تغيير ' + (label||"") + '</span>';
+  if(prev === 0) return '<span class="chip info">بيانات جديدة ' + (label||"") + '</span>';
   const p = ((cur - prev) / Math.abs(prev)) * 100;
-  const good = invert ? p < -0.5 : p > 0.5;
-  const bad  = invert ? p > 0.5  : p < -0.5;
-  const cls = good ? "up" : (bad ? "down" : "");
+  const cls = p > 0.5 ? "up" : (p < -0.5 ? "down" : "");
   const arrow = p > 0.5 ? "▲" : (p < -0.5 ? "▼" : "•");
-  return '<span class="chip ' + cls + '">' + arrow + " " + pct(p) + " " + label + '</span>';
+  return '<span class="chip ' + cls + '">' + arrow + " " + pct(p) + " " + (label || "") + '</span>';
 }
 
 /* مخطط الربح/الخسارة حول خط الصفر */
@@ -1053,9 +940,9 @@ function renderHome(){
   document.getElementById("homeKpis").innerHTML =
     plKpi("ربح اليوم", a.profit,
       chip(a.profit, y.profit, "عن أمس") +
-      '<span class="chip">الهامش ' + marginTxt(a) + '</span>') +
+      '<span class="chip">الهامش ' + (a.net ? a.margin.toFixed(1) : "0") + '%</span>') +
     kpi("صافي المبيعات", fmt(a.net), { cls:"accent", foot: chip(a.net, y.net, "عن أمس") }) +
-    kpi("تكلفة + مصاريف", fmt(round2(a.cogs + a.expenses)), { foot:'<span class="chip">بضاعة ' + fmt(a.cogs) + ' · تشغيل ' + fmt(a.expenses) + '</span>' }) +
+    kpi("تكلفة + مصاريف", fmt(a.cogs + a.expenses), { foot:'<span class="chip">بضاعة ' + fmt(a.cogs) + ' · تشغيل ' + fmt(a.expenses) + '</span>' }) +
     kpi("نقدي / بطاقة", fmt(a.cash) + " / " + fmt(a.card), { raw:true, foot:'<span class="chip">الخصومات ' + fmt(a.discounts) + '</span>' }) +
     plKpi("ربح الشهر حتى الآن", m.profit,
       '<span class="chip">' + m.days + ' يوم عمل</span>' +
@@ -1091,10 +978,8 @@ function renderGoal(d){
   }
   const done = Math.max(0, m.profit);
   const p = Math.min(100, done / goal * 100);
-  const mKey = d.slice(0,7), t = today();
-  // الأيام المتبقية تُحسب من تاريخ اليوم لا من التاريخ المعروض
-  const left = mKey === t.slice(0,7) ? Math.max(0, mr.days - Number(t.slice(8,10)))
-             : (mKey > t.slice(0,7) ? mr.days : 0);
+  const dayNo = Number(d.slice(8,10));
+  const left = Math.max(0, mr.days - dayNo);
   const need = Math.max(0, goal - m.profit);
   chipEl.textContent = p.toFixed(0) + "% من الهدف";
   chipEl.className = "chip " + (p >= 100 ? "up" : (p >= 50 ? "info" : "warn"));
@@ -1173,13 +1058,11 @@ function renderInsights(d){
     }
   }
 
-  // 6) توقع نهاية الشهر — للشهر الجاري فقط وعلى أساس الأيام المنقضية
-  if(cur.days >= 3 && mKey === thisMonth()){
-    const elapsed = Math.max(1, Math.min(mr.days, Number(today().slice(8,10))));
-    const proj = (cur.profit / elapsed) * mr.days;
+  // 6) توقع نهاية الشهر
+  if(cur.days >= 3){
+    const proj = (cur.profit / cur.days) * mr.days;
     add(proj >= 0 ? "good" : "bad", "◉", "بهذه الوتيرة يُتوقع أن يُغلق " + monthLabel(mKey) + " على " +
-      (proj >= 0 ? "ربح " : "خسارة ") + "<b>" + money(Math.abs(proj)) + "</b> تقريبًا (" +
-      elapsed + " يومًا مضت من " + mr.days + ").");
+      (proj >= 0 ? "ربح " : "خسارة ") + "<b>" + money(Math.abs(proj)) + "</b> تقريبًا.");
   }
 
   // 7) سلسلة أيام الربح
@@ -1210,14 +1093,14 @@ function currentForm(){
 }
 function preview(){
   const v = currentForm();
-  const margin = marginOf(v.net, v.profit);
+  const margin = v.net ? (v.profit / v.net) * 100 : 0;
   document.getElementById("preview").innerHTML =
     '<div class="p-item"><div class="l">إجمالي المبيعات</div><div class="v">' + money(v.total) + '</div></div>' +
     '<div class="p-item"><div class="l">صافي المبيعات</div><div class="v">' + money(v.net) + '</div></div>' +
     '<div class="p-item"><div class="l">مجمل الربح</div><div class="v">' + money(v.gross) + '</div></div>' +
     '<div class="p-item res' + (v.profit < 0 ? " neg" : "") + '"><div class="l">' +
       (v.profit < 0 ? "صافي الخسارة" : "صافي الربح") + '</div><div class="v">' + money(v.profit) + '</div></div>' +
-    '<div class="p-item"><div class="l">هامش الربح</div><div class="v">' + (margin === null ? "—" : margin.toFixed(1) + "%") + '</div></div>';
+    '<div class="p-item"><div class="l">هامش الربح</div><div class="v">' + margin.toFixed(1) + '%</div></div>';
 }
 function resetForm(){
   editingId = null;
@@ -1301,9 +1184,9 @@ function renderRecords(){
 
   document.getElementById("recKpis").innerHTML =
     kpi("صافي المبيعات", fmt(a.net), { cls:"accent" }) +
-    kpi("التكلفة والمصاريف", fmt(round2(a.cogs + a.expenses)), {}) +
+    kpi("التكلفة والمصاريف", fmt(a.cogs + a.expenses), {}) +
     kpi(a.profit < 0 ? "صافي الخسارة" : "صافي الربح", fmt(a.profit),
-        { cls: a.profit < 0 ? "pl loss" : "pl", foot:'<span class="chip">الهامش ' + marginTxt(a) + '</span>' }) +
+        { cls: a.profit < 0 ? "pl loss" : "pl", foot:'<span class="chip">الهامش ' + a.margin.toFixed(1) + '%</span>' }) +
     kpi("أيام مسجلة", a.days, { raw:true, foot:'<span class="chip">متوسط الربح ' + fmt(a.days ? a.profit / a.days : 0) + '</span>' });
 
   const body = document.getElementById("recBody");
@@ -1316,6 +1199,7 @@ function renderRecords(){
   }
   empty.innerHTML = "";
   body.innerHTML = list.map(r => {
+    const mg = r.net ? (r.profit / r.net * 100) : 0;
     return '<tr>' +
       '<td class="t-strong">' + r.date + '</td>' +
       '<td class="t-mute">' + dayName(r.date) + '</td>' +
@@ -1323,7 +1207,7 @@ function renderRecords(){
       '<td>' + fmt(r.cash) + '</td><td>' + fmt(r.card) + '</td>' +
       '<td>' + fmt(r.discounts) + '</td><td>' + fmt(r.cogs) + '</td><td>' + fmt(r.expenses) + '</td>' +
       '<td class="' + (r.profit < 0 ? "t-down" : "t-up") + '">' + fmt(r.profit) + '</td>' +
-      marginCell(r.net, r.profit) +
+      '<td class="' + (mg < 0 ? "t-down" : "t-mute") + '">' + mg.toFixed(1) + '%</td>' +
       '<td class="no-print"><div class="row-actions">' +
         '<button class="ibtn" title="تفاصيل" onclick="details(\'' + r.id + '\')">◔</button>' +
         '<button class="ibtn" title="تعديل" onclick="editRecord(\'' + r.id + '\')">✎</button>' +
@@ -1334,7 +1218,7 @@ function renderRecords(){
     '<td>' + fmt(a.net) + '</td><td>' + fmt(a.cash) + '</td><td>' + fmt(a.card) + '</td>' +
     '<td>' + fmt(a.discounts) + '</td><td>' + fmt(a.cogs) + '</td><td>' + fmt(a.expenses) + '</td>' +
     '<td class="' + (a.profit < 0 ? "t-down" : "t-up") + '">' + fmt(a.profit) + '</td>' +
-    '<td>' + marginTxt(a) + '</td><td class="no-print"></td></tr>';
+    '<td>' + a.margin.toFixed(1) + '%</td><td class="no-print"></td></tr>';
 }
 ["recFrom","recTo"].forEach(id => document.getElementById(id).addEventListener("change", renderRecords));
 document.getElementById("recAll").addEventListener("click", () => {
@@ -1361,7 +1245,7 @@ function download(content, name, type){
 
 function details(id){
   const r = records.find(x => x.id === id); if(!r) return;
-  const mg = marginOf(r.net, r.profit);
+  const mg = r.net ? (r.profit / r.net * 100) : 0;
   const line = (l, v, cls) => '<tr><td class="t-mute">' + l + '</td><td class="' + (cls||"t-strong") + '">' + v + '</td></tr>';
   modal("يوم " + r.date + " · " + dayName(r.date),
     '<div class="scroll-x"><table><tbody>' +
@@ -1370,7 +1254,7 @@ function details(id){
       line("صافي المبيعات", money(r.net)) + line("تكلفة البضاعة", money(r.cogs)) +
       line("مجمل الربح", money(r.gross)) + line("مصاريف التشغيل", money(r.expenses)) +
       line(r.profit < 0 ? "صافي الخسارة" : "صافي الربح", money(r.profit), r.profit < 0 ? "t-down" : "t-up") +
-      line("هامش الربح", mg === null ? "—" : mg.toFixed(1) + "%") +
+      line("هامش الربح", mg.toFixed(1) + "%") +
       (r.notes ? line("ملاحظة", escapeHTML(r.notes)) : "") +
     '</tbody></table></div>',
     '<button class="btn btn-ghost" onclick="closeModal(); editRecord(\'' + r.id + '\')">تعديل</button>' +
@@ -1398,9 +1282,9 @@ function renderWeek(){
 
   document.getElementById("weekKpis").innerHTML =
     plKpi("ربح الأسبوع", cur.profit, chip(cur.profit, prv.profit, "عن الأسبوع السابق") +
-      '<span class="chip">الهامش ' + marginTxt(cur) + '</span>') +
+      '<span class="chip">الهامش ' + cur.margin.toFixed(1) + '%</span>') +
     kpi("صافي المبيعات", fmt(cur.net), { cls:"accent", foot: chip(cur.net, prv.net, "عن السابق") }) +
-    kpi("التكلفة والمصاريف", fmt(round2(cur.cogs + cur.expenses)), { foot: chip(cur.cogs + cur.expenses, prv.cogs + prv.expenses, "عن السابق", true) }) +
+    kpi("التكلفة والمصاريف", fmt(cur.cogs + cur.expenses), { foot: chip(cur.cogs + cur.expenses, prv.cogs + prv.expenses, "عن السابق") }) +
     kpi("أيام العمل", cur.days + " / 7", { raw:true, foot:'<span class="chip">متوسط ' + fmt(cur.days ? cur.profit / cur.days : 0) + ' ربح/يوم</span>' });
 
   const items = dayTotals(start, end, "profit").map(x => ({ ...x, label: WEEKDAYS[dayIndex(x.date)].slice(0,4) }));
@@ -1408,12 +1292,13 @@ function renderWeek(){
 
   document.getElementById("weekBody").innerHTML = items.map(x => {
     const a = x.a;
+    const mg = a.net ? (a.profit / a.net * 100) : 0;
     if(!x.has) return '<tr><td class="t-strong">' + x.date + '</td><td class="t-mute">' + dayName(x.date) +
       '</td><td colspan="6" class="t-mute">— لا يوجد سجل —</td></tr>';
     return '<tr><td class="t-strong">' + x.date + '</td><td class="t-mute">' + dayName(x.date) + '</td>' +
       '<td>' + fmt(a.net) + '</td><td>' + fmt(a.discounts) + '</td><td>' + fmt(a.cogs) + '</td><td>' + fmt(a.expenses) + '</td>' +
       '<td class="' + (a.profit < 0 ? "t-down" : "t-up") + '">' + fmt(a.profit) + '</td>' +
-      marginCell(a.net, a.profit) + '</tr>';
+      '<td class="t-mute">' + mg.toFixed(1) + '%</td></tr>';
   }).join("");
 }
 document.getElementById("weekDate").addEventListener("change", renderWeek);
@@ -1449,7 +1334,7 @@ function renderMonth(){
   document.getElementById("monthKpis").innerHTML =
     plKpi(cur.profit < 0 ? "خسارة الشهر" : "ربح الشهر", cur.profit,
       chip(cur.profit, prv.profit, "عن " + monthLabel(pKey)) +
-      '<span class="chip">الهامش ' + marginTxt(cur) + '</span>') +
+      '<span class="chip">الهامش ' + cur.margin.toFixed(1) + '%</span>') +
     kpi("صافي المبيعات", fmt(cur.net), { cls:"accent", foot: chip(cur.net, prv.net, "عن الشهر السابق") }) +
     kpi("مجمل الربح", fmt(cur.gross), { foot:'<span class="chip">بعد خصم تكلفة البضاعة</span>' }) +
     kpi("أيام العمل", cur.days + " / " + mr.days, { raw:true,
@@ -1463,13 +1348,13 @@ function renderMonth(){
 
   // مقارنة تفصيلية بالشهر السابق
   const rows = [
-    ["صافي المبيعات", cur.net, prv.net, false],
-    ["تكلفة البضاعة", cur.cogs, prv.cogs, true],
-    ["مصاريف التشغيل", cur.expenses, prv.expenses, true],
-    ["الخصومات", cur.discounts, prv.discounts, true],
-    ["صافي الربح", cur.profit, prv.profit, false],
-    ["متوسط الربح اليومي", cur.days ? round2(cur.profit / cur.days) : 0, prv.days ? round2(prv.profit / prv.days) : 0, false],
-    ["أيام العمل", cur.days, prv.days, false]
+    ["صافي المبيعات", cur.net, prv.net],
+    ["تكلفة البضاعة", cur.cogs, prv.cogs],
+    ["مصاريف التشغيل", cur.expenses, prv.expenses],
+    ["الخصومات", cur.discounts, prv.discounts],
+    ["صافي الربح", cur.profit, prv.profit],
+    ["متوسط الربح اليومي", cur.days ? cur.profit / cur.days : 0, prv.days ? prv.profit / prv.days : 0],
+    ["أيام العمل", cur.days, prv.days]
   ];
   const withData = inRange(mr.start, mr.end);
   const best = withData.slice().sort((a,b) => b.profit - a.profit)[0];
@@ -1477,9 +1362,9 @@ function renderMonth(){
 
   document.getElementById("monthVs").innerHTML =
     '<tr><td></td><td class="t-strong">' + monthLabel(key) + '</td><td class="t-mute">' + monthLabel(pKey) + '</td><td>الفرق</td></tr>' +
-    rows.map(([l, c, p, inv]) =>
+    rows.map(([l, c, p]) =>
       '<tr><td>' + l + '</td><td class="t-strong">' + fmt(c) + '</td><td class="t-mute">' + fmt(p) + '</td>' +
-      '<td>' + chip(c, p, "", inv) + '</td></tr>').join("") +
+      '<td>' + chip(c, p, "") + '</td></tr>').join("") +
     (best ? '<tr><td>أفضل يوم</td><td colspan="3" class="t-up">' + best.date + " · " + dayName(best.date) + " · " + money(best.profit) + '</td></tr>' : "") +
     (worst && withData.length > 1 ? '<tr><td>أضعف يوم</td><td colspan="3" class="' + (worst.profit < 0 ? "t-down" : "t-mute") + '">' +
       worst.date + " · " + dayName(worst.date) + " · " + money(worst.profit) + '</td></tr>' : "");
@@ -1548,26 +1433,25 @@ function presetDays(n){
 }
 function metricRows(A, B, labelA, labelB){
   const rows = [
-    ["صافي المبيعات", A.net, B.net, false],
-    ["نقدي", A.cash, B.cash, false],
-    ["بطاقة", A.card, B.card, false],
-    ["الخصومات", A.discounts, B.discounts, true],
-    ["تكلفة البضاعة", A.cogs, B.cogs, true],
-    ["مصاريف التشغيل", A.expenses, B.expenses, true],
-    ["مجمل الربح", A.gross, B.gross, false],
-    ["صافي الربح", A.profit, B.profit, false]
+    ["صافي المبيعات", A.net, B.net],
+    ["نقدي", A.cash, B.cash],
+    ["بطاقة", A.card, B.card],
+    ["الخصومات", A.discounts, B.discounts],
+    ["تكلفة البضاعة", A.cogs, B.cogs],
+    ["مصاريف التشغيل", A.expenses, B.expenses],
+    ["مجمل الربح", A.gross, B.gross],
+    ["صافي الربح", A.profit, B.profit]
   ];
   return '<div class="scroll-x"><table class="vs-table"><thead><tr><th>البند</th><th>' + labelA + '</th><th>' + labelB + '</th><th>الفرق</th><th>النسبة</th></tr></thead><tbody>' +
-    rows.map(([l, a, b, inv]) => {
-      const diff = round2(a - b);
-      const better = inv ? diff < 0 : diff > 0;
-      const cls = diff === 0 ? "" : (better ? "t-up" : "t-down");
+    rows.map(([l, a, b]) => {
+      const diff = a - b;
+      const cls = l === "صافي الربح" || l === "مجمل الربح" || l === "صافي المبيعات"
+        ? (diff > 0 ? "t-up" : (diff < 0 ? "t-down" : "")) : "";
       return '<tr><td class="t-mute">' + l + '</td><td class="t-strong">' + fmt(a) + '</td><td>' + fmt(b) + '</td>' +
-        '<td class="' + cls + '">' + (diff > 0 ? "+" : "") + fmt(diff) + '</td><td>' + chip(a, b, "", inv) + '</td></tr>';
+        '<td class="' + cls + '">' + (diff > 0 ? "+" : "") + fmt(diff) + '</td><td>' + chip(a, b, "") + '</td></tr>';
     }).join("") +
-    '<tr><td class="t-mute">هامش الربح</td><td class="t-strong">' + marginTxt(A) + '</td><td>' + marginTxt(B) + '</td>' +
-    '<td colspan="2">' + (A.margin === null || B.margin === null ? "—"
-      : ((A.margin - B.margin >= 0 ? "+" : "") + (A.margin - B.margin).toFixed(1) + " نقطة")) + '</td></tr>' +
+    '<tr><td class="t-mute">هامش الربح</td><td class="t-strong">' + A.margin.toFixed(1) + '%</td><td>' + B.margin.toFixed(1) +
+    '%</td><td colspan="2">' + (A.margin - B.margin >= 0 ? "+" : "") + (A.margin - B.margin).toFixed(1) + ' نقطة</td></tr>' +
     '</tbody></table></div>';
 }
 function headline(A, B, labelA, labelB){
@@ -1619,7 +1503,6 @@ function runPeriodCompare(){
       '<span class="chip">أيام الأولى: ' + A.days + '</span>' +
       '<span class="chip">أيام الثانية: ' + B.days + '</span>' +
       '<span class="chip">متوسط ربح يومي: ' + fmt(A.days ? A.profit/A.days : 0) + ' مقابل ' + fmt(B.days ? B.profit/B.days : 0) + '</span>' +
-      '<span class="chip">' + (A.days === B.days ? "عدد الأيام متساوٍ — المقارنة عادلة" : "انتبه: عدد الأيام مختلف، قارن بالمتوسط اليومي") + '</span>' +
     '</div>' + metricRows(A, B, "الفترة الأولى", "الفترة الثانية");
 }
 function runWeekdayCompare(){
@@ -1744,91 +1627,8 @@ function seedDemo(){
   saveRecords();
 }
 
-
 /* ================================================================
-   14) وضع التطبيق: التثبيت والعمل بدون إنترنت
-   ================================================================ */
-const APP_VERSION = "2.2";
-let installPrompt = null;
-let waitingWorker = null;
-
-function isStandalone(){
-  try{
-    if(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true;
-  }catch(e){}
-  return window.navigator.standalone === true;
-}
-function isIOS(){
-  return /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
-}
-function renderInstallBox(){
-  const box = document.getElementById("installBox");
-  if(!box) return;
-  document.getElementById("verChip").textContent = "الإصدار " + APP_VERSION;
-  const state = isStandalone()
-    ? '<div class="alert alert-ok">التطبيق مثبت على جهازك ويعمل بالكامل بدون إنترنت.</div>'
-    : (installPrompt
-        ? '<div class="alert alert-info">ثبّت التطبيق ليفتح من الشاشة الرئيسية كأي تطبيق، ويعمل بدون إنترنت.</div>' +
-          '<button class="btn btn-primary" id="installBtn">تثبيت التطبيق</button>'
-        : (isIOS()
-            ? '<div class="alert alert-info">للتثبيت على iPhone: افتح الصفحة في Safari، اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».</div>'
-            : '<div class="alert alert-info">للتثبيت: افتح قائمة المتصفح ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</div>'));
-  box.innerHTML = state +
-    '<div class="hint" style="margin-top:10px;">' +
-    (navigator.onLine ? "متصل بالإنترنت — التحديثات تُجلب تلقائيًا." : "غير متصل — التطبيق يعمل من الذاكرة المحلية.") +
-    " بياناتك لا تُرسل إلى أي خادم." + '</div>';
-  const b = document.getElementById("installBtn");
-  if(b) b.addEventListener("click", async () => {
-    if(!installPrompt) return;
-    installPrompt.prompt();
-    const res = await installPrompt.userChoice;
-    if(res.outcome === "accepted") toast("جارٍ التثبيت…", "ok");
-    installPrompt = null; renderInstallBox();
-  });
-}
-window.addEventListener("beforeinstallprompt", e => {
-  e.preventDefault(); installPrompt = e; renderInstallBox();
-});
-window.addEventListener("appinstalled", () => { installPrompt = null; toast("تم تثبيت التطبيق", "ok"); renderInstallBox(); });
-
-function updateOnlineFlag(){
-  document.body.classList.toggle("is-offline", !navigator.onLine);
-  renderInstallBox();
-}
-window.addEventListener("online", updateOnlineFlag);
-window.addEventListener("offline", updateOnlineFlag);
-
-function offerUpdate(worker){
-  waitingWorker = worker;
-  modal("يتوفر تحديث", "نزلت نسخة أحدث من التطبيق. التحديث لا يمس بياناتك المحفوظة.",
-    '<button class="btn btn-ghost" onclick="closeModal()">لاحقًا</button>' +
-    '<button class="btn btn-primary" onclick="applyUpdate()">تحديث الآن</button>');
-}
-function applyUpdate(){
-  closeModal();
-  if(waitingWorker) waitingWorker.postMessage({ type: "SKIP_WAITING" });
-}
-if("serviceWorker" in navigator){
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js").then(reg => {
-      if(reg.waiting) offerUpdate(reg.waiting);
-      reg.addEventListener("updatefound", () => {
-        const nw = reg.installing;
-        if(!nw) return;
-        nw.addEventListener("statechange", () => {
-          if(nw.state === "installed" && navigator.serviceWorker.controller) offerUpdate(nw);
-        });
-      });
-    }).catch(() => {});
-    let reloading = false;
-    navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if(reloading) return; reloading = true; window.location.reload();
-    });
-  });
-}
-
-/* ================================================================
-   15) الإقلاع
+   14) الإقلاع
    ================================================================ */
 function init(){
   loadAll();
@@ -1841,13 +1641,7 @@ function init(){
   F.date.value = t;
   preview();
   fillSettings();
-  document.querySelectorAll(".seg, .nav-link").forEach(el => el.setAttribute("tabindex", "0"));
-  updateOnlineFlag();
-  renderInstallBox();
   renderHome();
-  // اختصارات التطبيق: ?p=add أو ?p=month
-  const want = new URLSearchParams(location.search).get("p");
-  if(want && document.getElementById("page-" + want)) go(want);
 }
 init();
 
